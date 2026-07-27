@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskNova — Plan, assign, and ship work in one place</title>
+<meta name="description" content="TaskNova is a lightweight project & task management platform for small teams — plan, assign, and track work in one place. Real dashboards, AJAX everything, zero page reloads.">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TaskNova — Landing (self-contained, professional SaaS)
+   Brand: Ink navy / Indigo / Violet / Teal
+   Type:  Space Grotesk (display) + Inter (body)
+   ============================================================ */
+:root{
+  --ink:#0B1120; --ink-soft:#131C31;
+  --indigo:#4F46E5; --indigo-dark:#3730A3; --violet:#7C3AED; --teal:#14B8A6;
+  --amber:#F59E0B; --rose:#F43F5E; --emerald:#10B981;
+  --slate-900:#0F172A; --slate-700:#334155; --slate-600:#475569;
+  --slate-400:#94A3B8; --slate-200:#E2E8F0; --slate-100:#F1F5F9; --cloud:#F8FAFC;
+
+  --bg:#FAFAFC; --surface:#FFFFFF; --text:#12151D; --muted:#5A6377; --border:#E6E8F0;
+  --accent-grad:linear-gradient(120deg,#4F46E5 0%,#7C3AED 55%,#14B8A6 130%);
+  --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:26px;
+  --sh-sm:0 1px 2px rgba(15,23,42,.06);
+  --sh-md:0 12px 30px rgba(15,23,42,.09);
+  --sh-lg:0 24px 56px rgba(15,23,42,.14);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --f-display:'Space Grotesk',sans-serif;
+  --f-body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--f-body); background:var(--bg); color:var(--text);
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  background-image:
+    radial-gradient(58% 44% at 6% -2%,rgba(79,70,229,.05),transparent 60%),
+    radial-gradient(48% 42% at 100% 3%,rgba(20,184,166,.045),transparent 60%);
+  background-attachment:fixed;
+}
+h1,h2,h3,h4,h5{font-family:var(--f-display); color:var(--text); letter-spacing:-.02em;}
+h1,h2{text-wrap:balance;}
+a{text-decoration:none;}
+.container{max-width:1180px;}
+::selection{background:var(--indigo);color:#fff;}
+.grad-text{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.eyebrow{font-family:var(--f-display);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);}
+.section{padding:96px 0;}
+.section-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+.section-head h2{font-size:2.35rem;font-weight:700;margin:12px 0 12px;}
+.section-head p{color:var(--muted);font-size:1.08rem;margin:0;}
+
+/* ---------- buttons ---------- */
+.btn{font-weight:600;border-radius:var(--r-sm);padding:.62rem 1.25rem;transition:all .18s var(--ease);}
+.btn-lg{padding:.8rem 1.7rem;font-size:1.02rem;}
+.btn-brand{background:linear-gradient(135deg,#6366F1,#4F46E5 55%,#3730A3);color:#fff;border:none;box-shadow:0 4px 14px rgba(79,70,229,.32);}
+.btn-brand:hover{color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(79,70,229,.42);}
+.btn-light-outline{border:1.5px solid rgba(255,255,255,.35);color:#fff;background:transparent;}
+.btn-light-outline:hover{border-color:#fff;background:rgba(255,255,255,.1);color:#fff;}
+.btn-ghost-dark{border:1.5px solid var(--border);color:var(--text);background:var(--surface);}
+.btn-ghost-dark:hover{border-color:var(--indigo);color:var(--indigo);transform:translateY(-2px);}
+
+/* ---------- navbar ---------- */
+.nav-wrap{position:fixed;top:0;left:0;right:0;z-index:1030;transition:all .3s var(--ease);padding:16px 0;}
+.nav-wrap.scrolled{background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--border);padding:10px 0;box-shadow:var(--sh-sm);}
+.navbar-brand{font-family:var(--f-display);font-weight:700;font-size:1.32rem;display:flex;align-items:center;gap:9px;color:#fff;}
+.nav-wrap.scrolled .navbar-brand{color:var(--text);}
+.brand-glyph{width:30px;height:30px;border-radius:9px;background:var(--accent-grad);display:grid;place-items:center;color:#fff;font-size:.92rem;box-shadow:var(--sh-sm);}
+.nav-wrap .nav-link{color:rgba(255,255,255,.8);font-weight:500;padding:.4rem .9rem;transition:color .15s;}
+.nav-wrap .nav-link:hover{color:#fff;}
+.nav-wrap.scrolled .nav-link{color:var(--muted);}
+.nav-wrap.scrolled .nav-link:hover{color:var(--indigo);}
+.nav-wrap .navbar-toggler{border-color:rgba(255,255,255,.4);}
+.nav-wrap.scrolled .navbar-toggler{border-color:var(--border);}
+.nav-wrap.scrolled .navbar-toggler-icon{filter:invert(.6);}
+.nav-signin{color:#fff;font-weight:600;}
+.nav-wrap.scrolled .nav-signin{color:var(--text);}
+@media (max-width:991px){
+  .nav-wrap{background:rgba(11,17,32,.96);backdrop-filter:blur(14px);}
+  .nav-wrap .nav-link,.nav-signin{color:rgba(255,255,255,.85);}
+  .nav-collapse-panel{padding-top:14px;}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;color:#fff;padding:170px 0 110px;overflow:hidden;
+  background:
+    radial-gradient(42% 60% at 82% 10%,rgba(99,102,241,.4),transparent 60%),
+    radial-gradient(40% 55% at 10% 92%,rgba(20,184,166,.24),transparent 62%),
+    radial-gradient(120% 120% at 20% 0%,#1A2340 0%,var(--ink) 55%);
+}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 50% 120%,rgba(124,58,237,.25),transparent 70%);pointer-events:none;}
+.hero-inner{position:relative;z-index:2;}
+.hero .eyebrow{color:var(--teal);}
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.1;font-weight:700;color:#fff;margin:16px 0 20px;}
+.hero-sub{font-size:1.18rem;color:rgba(255,255,255,.72);max-width:540px;margin-bottom:30px;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px;}
+.hero-trust{font-size:.9rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.hero-trust i{color:var(--teal);}
+.hero-avatars{display:flex;align-items:center;}
+.hero-avatars span{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);margin-left:-8px;
+  background:linear-gradient(135deg,#6366F1,#14B8A6);}
+.hero-avatars span:first-child{margin-left:0;}
+
+/* board preview cards */
+.board-stack{position:relative;height:400px;}
+.board-card{position:absolute;width:250px;background:#fff;color:var(--slate-900);border-radius:var(--r);
+  padding:16px;box-shadow:var(--sh-lg);animation:float 6s ease-in-out infinite;}
+.board-card:nth-child(2){animation-delay:-2s;} .board-card:nth-child(3){animation-delay:-4s;}
+.card-a{top:0;left:0;transform:rotate(-6deg);} .card-b{top:130px;left:110px;z-index:2;transform:rotate(3deg);}
+.card-c{top:262px;left:24px;transform:rotate(-2deg);}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--rot,0));}50%{transform:translateY(-10px) rotate(var(--rot,0));}}
+.card-a{--rot:-6deg;} .card-b{--rot:3deg;} .card-c{--rot:-2deg;}
+.b-tag{font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:9px;}
+.t-todo{background:#EEF2FF;color:#4F46E5;} .t-prog{background:#FEF3C7;color:#B45309;} .t-done{background:#D1FAE5;color:#047857;}
+.board-card p{font-weight:600;margin:0 0 7px;font-size:.95rem;}
+.board-meta{font-size:.76rem;color:var(--slate-600);display:flex;align-items:center;gap:6px;}
+.board-progress{height:5px;border-radius:5px;background:var(--slate-100);margin-top:10px;overflow:hidden;}
+.board-progress span{display:block;height:100%;background:var(--accent-grad);}
+
+/* ---------- stats ---------- */
+.stats{background:linear-gradient(180deg,#FFFFFF,#F7F8FE);border-bottom:1px solid var(--border);padding:44px 0;}
+.stat-num{font-family:var(--f-display);font-size:2.4rem;font-weight:700;line-height:1;}
+.stat-cap{color:var(--muted);font-size:.92rem;margin-top:6px;}
+
+/* ---------- feature cards ---------- */
+.feature-card{background:linear-gradient(180deg,#fff,#FBFBFE);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px;height:100%;transition:transform .2s var(--ease),box-shadow .2s var(--ease);}
+.feature-card:hover{transform:translateY(-5px);box-shadow:var(--sh-md);}
+.feature-icon{width:50px;height:50px;border-radius:13px;background:linear-gradient(140deg,#EEF0FF,#E7F6F3);
+  color:var(--indigo);display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px;
+  box-shadow:inset 0 0 0 1px rgba(79,70,229,.08);}
+.feature-card h5{font-weight:700;margin-bottom:9px;}
+.feature-card p{color:var(--muted);font-size:.95rem;margin:0;}
+
+/* ---------- template cards ---------- */
+.tpl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;height:100%;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease);}
+.tpl-card:hover{transform:translateY(-5px);box-shadow:var(--sh-md);}
+.tpl-top{height:88px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;color:#fff;}
+.tpl-body{padding:20px;}
+.tpl-body h5{font-weight:700;font-size:1.06rem;margin-bottom:6px;}
+.tpl-body p{color:var(--muted);font-size:.9rem;margin:0 0 14px;}
+.tpl-meta{display:flex;align-items:center;gap:14px;font-size:.8rem;color:var(--muted);}
+.tpl-meta span{display:flex;align-items:center;gap:5px;}
+.g-indigo{background:linear-gradient(135deg,#6366F1,#4F46E5);}
+.g-teal{background:linear-gradient(135deg,#2DD4BF,#14B8A6);}
+.g-amber{background:linear-gradient(135deg,#FBBF24,#F59E0B);}
+.g-rose{background:linear-gradient(135deg,#FB7185,#F43F5E);}
+.g-violet{background:linear-gradient(135deg,#A78BFA,#7C3AED);}
+.g-sky{background:linear-gradient(135deg,#38BDF8,#0EA5E9);}
+
+/* ---------- testimonials ---------- */
+.testi-section{background:linear-gradient(180deg,#FFFFFF,#F7F8FE);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px;height:100%;box-shadow:var(--sh-sm);}
+.testi-stars{color:var(--amber);margin-bottom:14px;font-size:.95rem;}
+.testi-card p{font-size:1rem;color:var(--slate-700);line-height:1.6;}
+.testi-who{display:flex;align-items:center;gap:12px;margin-top:18px;}
+.testi-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6366F1,#14B8A6);
+  display:grid;place-items:center;color:#fff;font-weight:700;font-family:var(--f-display);}
+.testi-who .name{font-weight:700;font-size:.92rem;} .testi-who .role{font-size:.82rem;color:var(--muted);}
+
+/* ---------- pricing ---------- */
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;height:100%;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease);position:relative;}
+.price-card:hover{transform:translateY(-5px);box-shadow:var(--sh-md);}
+.price-card.featured{border:1.5px solid transparent;background:
+  linear-gradient(var(--surface),var(--surface)) padding-box,
+  var(--accent-grad) border-box;box-shadow:var(--sh-lg);}
+.price-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent-grad);color:#fff;
+  font-size:.72rem;font-weight:700;padding:5px 14px;border-radius:20px;letter-spacing:.03em;}
+.price-name{font-family:var(--f-display);font-weight:700;font-size:1.15rem;}
+.price-desc{color:var(--muted);font-size:.9rem;min-height:40px;}
+.price-amt{font-family:var(--f-display);font-size:2.7rem;font-weight:700;line-height:1;}
+.price-per{color:var(--muted);font-size:.9rem;}
+.price-list{list-style:none;padding:0;margin:22px 0 26px;display:flex;flex-direction:column;gap:11px;}
+.price-list li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;color:var(--slate-700);}
+.price-list i{color:var(--emerald);margin-top:2px;}
+.price-list li.off{color:var(--slate-400);} .price-list li.off i{color:var(--slate-400);}
+
+/* ---------- FAQ ---------- */
+.faq .accordion-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r)!important;margin-bottom:14px;overflow:hidden;}
+.faq .accordion-button{font-family:var(--f-display);font-weight:600;font-size:1.04rem;color:var(--text);background:var(--surface);padding:20px 22px;}
+.faq .accordion-button:not(.collapsed){color:var(--indigo);background:rgba(79,70,229,.05);box-shadow:none;}
+.faq .accordion-button:focus{box-shadow:0 0 0 3px rgba(79,70,229,.15);}
+.faq .accordion-button::after{background-size:1rem;}
+.faq .accordion-body{color:var(--muted);padding:0 22px 22px;line-height:1.65;}
+
+/* ---------- newsletter ---------- */
+.newsletter{position:relative;overflow:hidden;color:#fff;padding:76px 0;
+  background:
+    radial-gradient(70% 130% at 50% 0%,rgba(124,58,237,.5),transparent 70%),
+    linear-gradient(135deg,var(--indigo),var(--indigo-dark));}
+.newsletter h2{color:#fff;font-size:2.15rem;font-weight:700;}
+.newsletter p{color:rgba(255,255,255,.82);}
+.news-form{max-width:480px;margin:24px auto 0;}
+.news-form .form-control{border:none;border-radius:var(--r-sm);padding:.8rem 1rem;font-size:1rem;}
+.news-form .btn{background:#fff;color:var(--indigo-dark);font-weight:700;border:none;}
+.news-form .btn:hover{background:var(--slate-100);}
+.news-fine{font-size:.82rem;color:rgba(255,255,255,.6);margin-top:14px;}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.7);padding:64px 0 26px;}
+.footer-brand{font-family:var(--f-display);font-weight:700;font-size:1.3rem;color:#fff;display:flex;align-items:center;gap:9px;margin-bottom:12px;}
+.footer-tagline{font-size:.92rem;color:rgba(255,255,255,.55);max-width:300px;}
+.site-footer h6{color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;}
+.footer-links{list-style:none;padding:0;margin:0;}
+.footer-links li{margin-bottom:10px;}
+.footer-links a{color:rgba(255,255,255,.6);font-size:.92rem;transition:color .15s;}
+.footer-links a:hover{color:#fff;}
+.footer-social a{color:rgba(255,255,255,.6);font-size:1.25rem;margin-right:16px;transition:color .15s;}
+.footer-social a:hover{color:#fff;}
+.site-footer hr{border-color:rgba(255,255,255,.1);margin:34px 0 20px;}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem;color:rgba(255,255,255,.45);}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}.board-card{animation:none;}}
+
+@media (max-width:991px){.board-stack{display:none;} .hero{padding:150px 0 80px;text-align:center;} .hero-cta,.hero-trust{justify-content:center;}}
+@media (max-width:767px){.section{padding:70px 0;} .section-head h2{font-size:1.9rem;}}
+
+/* ================= DARK MODE ================= */
+[data-bs-theme="dark"]{
+  --bg:#0B1120; --surface:#131C31; --text:#E9EDF5; --muted:#9AA6BD; --border:#24304A;
+  --sh-sm:0 1px 2px rgba(0,0,0,.35); --sh-md:0 12px 30px rgba(0,0,0,.5); --sh-lg:0 24px 56px rgba(0,0,0,.6);
+}
+[data-bs-theme="dark"] body{
+  background-image:
+    radial-gradient(58% 44% at 6% -2%,rgba(99,102,241,.1),transparent 60%),
+    radial-gradient(48% 42% at 100% 3%,rgba(20,184,166,.08),transparent 60%);
+}
+[data-bs-theme="dark"] .stats,
+[data-bs-theme="dark"] .testi-section{background:linear-gradient(180deg,#0F1830,#0B1120);}
+[data-bs-theme="dark"] #templates,
+[data-bs-theme="dark"] #faq{background:linear-gradient(180deg,#0F1830,#0B1120)!important;border-color:var(--border)!important;}
+[data-bs-theme="dark"] .feature-card{background:linear-gradient(180deg,#131C31,#111a2e);}
+[data-bs-theme="dark"] .feature-icon{background:rgba(99,102,241,.16);}
+[data-bs-theme="dark"] .testi-card p,
+[data-bs-theme="dark"] .price-list li{color:#C4CCDB;}
+[data-bs-theme="dark"] .price-card.featured{background:linear-gradient(#131C31,#131C31) padding-box, var(--accent-grad) border-box;}
+[data-bs-theme="dark"] .nav-wrap.scrolled{background:rgba(11,17,32,.82);border-bottom-color:var(--border);}
+[data-bs-theme="dark"] .news-form .form-control{background:#0F1830;color:var(--text);}
+
+/* ================= THEME TOGGLE ================= */
+.theme-toggle{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:transparent;
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;cursor:pointer;transition:all .18s var(--ease);flex-shrink:0;}
+.theme-toggle:hover{border-color:#fff;background:rgba(255,255,255,.12);}
+.nav-wrap.scrolled .theme-toggle{border-color:var(--border);color:var(--text);}
+.nav-wrap.scrolled .theme-toggle:hover{border-color:var(--indigo);color:var(--indigo);}
+
+/* ================= LOADING SCREEN ================= */
+#loader{position:fixed;inset:0;z-index:3000;background:var(--ink);display:grid;place-items:center;transition:opacity .5s var(--ease),visibility .5s var(--ease);}
+#loader.done{opacity:0;visibility:hidden;}
+.loader-box{display:flex;flex-direction:column;align-items:center;gap:18px;}
+.loader-glyph{width:54px;height:54px;border-radius:15px;background:var(--accent-grad);display:grid;place-items:center;color:#fff;font-size:1.5rem;animation:loaderPulse 1.4s var(--ease) infinite;}
+.loader-ring{width:32px;height:32px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#fff;animation:spin .8s linear infinite;}
+@keyframes loaderPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(124,58,237,.5);}50%{transform:scale(1.08);box-shadow:0 0 0 16px rgba(124,58,237,0);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ================= BACK TO TOP ================= */
+#toTop{position:fixed;right:22px;bottom:22px;z-index:1000;width:46px;height:46px;border-radius:50%;border:none;
+  background:linear-gradient(135deg,#6366F1,#4F46E5);color:#fff;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(79,70,229,.4);opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);
+  transition:all .25s var(--ease);display:grid;place-items:center;}
+#toTop.show{opacity:1;visibility:visible;transform:none;}
+#toTop:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(79,70,229,.5);}
+
+/* ================= TESTIMONIALS SLIDER ================= */
+.tslider{position:relative;}
+.tslider-viewport{overflow:hidden;}
+.tslider-track{display:flex;gap:24px;transition:transform .5s var(--ease);will-change:transform;}
+.tslide{flex:0 0 calc((100% - 48px)/3);}
+@media (max-width:991px){.tslide{flex-basis:calc((100% - 24px)/2);}}
+@media (max-width:640px){.tslide{flex-basis:100%;}}
+.tslider .testi-card{height:100%;}
+.tslider-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:34px;}
+.tslider-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);color:var(--text);
+  font-size:1.05rem;cursor:pointer;display:grid;place-items:center;transition:all .18s var(--ease);}
+.tslider-btn:hover{border-color:var(--indigo);color:var(--indigo);transform:translateY(-2px);}
+.tslider-dots{display:flex;gap:8px;}
+.tslider-dots button{width:9px;height:9px;border-radius:50%;border:none;background:var(--border);cursor:pointer;padding:0;transition:all .2s var(--ease);}
+.tslider-dots button.active{width:24px;border-radius:5px;background:var(--accent-grad);}
+
+/* ================= CUSTOM FAQ ================= */
+.faq-list{display:flex;flex-direction:column;gap:14px;}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .2s var(--ease),box-shadow .2s var(--ease);}
+.faq-item.open{border-color:rgba(79,70,229,.35);box-shadow:var(--sh-sm);}
+.faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:20px 22px;font-family:var(--f-display);
+  font-weight:600;font-size:1.04rem;color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:14px;transition:color .18s var(--ease);}
+.faq-item.open .faq-q{color:var(--indigo);}
+.faq-q i{flex-shrink:0;transition:transform .3s var(--ease);font-size:1.15rem;}
+.faq-item.open .faq-q i{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s var(--ease);}
+.faq-a-inner{padding:0 22px 20px;color:var(--muted);line-height:1.65;}
+
+/* typing caret */
+.type-caret{border-right:2px solid currentColor;padding-right:3px;animation:caret 1s step-end infinite;}
+@keyframes caret{50%{border-color:transparent;}}
+</style>
+</head>
+<body>
+
+<!-- ================= LOADING SCREEN ================= -->
+<div id="loader" role="status" aria-label="Loading">
+  <div class="loader-box">
+    <div class="loader-glyph">◆</div>
+    <div class="loader-ring"></div>
+  </div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<div class="nav-wrap" id="navWrap">
+  <nav class="navbar navbar-expand-lg py-0">
+    <div class="container">
+      <a class="navbar-brand" href="#top"><span class="brand-glyph">◆</span> TaskNova</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse nav-collapse-panel" id="nav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#templates">Templates</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+          <a href="auth/login.php" class="nav-link nav-signin me-2">Sign in</a>
+          <a href="auth/register.php" class="btn btn-brand">Get started free</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="eyebrow">Built for small, fast-moving teams</span>
+        <h1>Work has a lot to say.<br>Give it <span class="grad-text" id="typed">one place</span> to say it.</h1>
+        <p class="hero-sub">TaskNova turns scattered to-dos and side-channel updates into one shared board — projects, tasks, deadlines, and progress, always in sync.</p>
+        <div class="hero-cta">
+          <a href="auth/register.php" class="btn btn-brand btn-lg">Start free — no card required</a>
+          <a href="#how" class="btn btn-light-outline btn-lg">See how it works <i class="bi bi-arrow-down ms-1"></i></a>
+        </div>
+        <div class="hero-trust">
+          <span class="hero-avatars"><span></span><span></span><span></span><span></span></span>
+          <span><i class="bi bi-shield-check"></i> Bank-grade hashing &amp; email verification, out of the box.</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="board-stack">
+          <div class="board-card card-a">
+            <span class="b-tag t-todo">To Do</span>
+            <p>Design onboarding email</p>
+            <div class="board-meta"><i class="bi bi-calendar3"></i> Jul 24 · Marketing</div>
+          </div>
+          <div class="board-card card-b">
+            <span class="b-tag t-prog">In Progress</span>
+            <p>API rate limiting</p>
+            <div class="board-meta"><i class="bi bi-person-circle"></i> Assigned to you</div>
+            <div class="board-progress"><span style="width:60%"></span></div>
+          </div>
+          <div class="board-card card-c">
+            <span class="b-tag t-done">Done</span>
+            <p>Landing page copy</p>
+            <div class="board-meta"><i class="bi bi-check-circle"></i> Completed today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= STATISTICS ================= -->
+<section class="stats">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3 reveal"><div class="stat-num grad-text counter" data-to="10" data-suffix="k+">0</div><div class="stat-cap">Tasks tracked</div></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat-num grad-text counter" data-to="98" data-suffix="%">0</div><div class="stat-cap">On-time delivery</div></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat-num grad-text counter" data-to="2" data-suffix=" min">0</div><div class="stat-cap">To your first project</div></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat-num grad-text counter" data-to="4.9" data-decimals="1" data-suffix="/5">0</div><div class="stat-cap">Team satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES (was "Course Cards") ================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why teams switch</span>
+      <h2>Everything a small team needs. <span class="grad-text">Nothing it doesn't.</span></h2>
+      <p>Six focused capabilities that replace a pile of half-used tools — every one built into the core, not sold as an add-on.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-kanban"></i></div>
+        <h5>Project boards</h5>
+        <p>Group work by project, track progress at a glance, and never lose sight of what's due next.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-bar-chart-fill"></i></div>
+        <h5>Live dashboards</h5>
+        <p>Status breakdowns and 7-day completion trends, rendered instantly with interactive charts.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-search"></i></div>
+        <h5>Instant search &amp; filters</h5>
+        <p>Find any task in milliseconds with AJAX-powered search plus combinable status and priority filters.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        <h5>Role-based access</h5>
+        <p>Admins, managers, and members each see exactly what they need — enforced server-side, not just hidden.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-bell-fill"></i></div>
+        <h5>Real-time notifications</h5>
+        <p>Stay on top of assignments and updates without switching tabs or refreshing the page.</p>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="feature-card">
+        <div class="feature-icon"><i class="bi bi-palette-fill"></i></div>
+        <h5>Light, dark &amp; bright</h5>
+        <p>Three polished themes and four languages, persisted per user — comfortable on any screen, any time.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section" id="how" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From sign-up to shipped, in three steps.</h2>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-4 reveal">
+        <div class="feature-icon mx-auto" style="font-family:var(--f-display);font-weight:700;">1</div>
+        <h5 class="mt-2">Create your workspace</h5>
+        <p class="text-muted px-2" style="font-size:.95rem">Verify your email with a one-time code and you're in — no setup wizard, no waiting.</p>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="feature-icon mx-auto" style="font-family:var(--f-display);font-weight:700;">2</div>
+        <h5 class="mt-2">Add projects &amp; tasks</h5>
+        <p class="text-muted px-2" style="font-size:.95rem">Spin up a project, assign tasks, attach files, and set priorities in seconds.</p>
+      </div>
+      <div class="col-md-4 reveal">
+        <div class="feature-icon mx-auto" style="font-family:var(--f-display);font-weight:700;">3</div>
+        <h5 class="mt-2">Track &amp; report</h5>
+        <p class="text-muted px-2" style="font-size:.95rem">Watch your dashboard update live, then export any view to CSV for stakeholders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEMPLATES (was "Job Cards") ================= -->
+<section class="section" id="templates" style="background:linear-gradient(180deg,#FFFFFF,#F7F8FE);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Start faster</span>
+      <h2>Ready-made <span class="grad-text">project templates</span></h2>
+      <p>Skip the blank page. Spin up a fully structured board with tasks, statuses and priorities already in place — then make it yours.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal"><div class="tpl-card">
+        <div class="tpl-top g-indigo"><i class="bi bi-megaphone"></i></div>
+        <div class="tpl-body"><h5>Marketing Campaign</h5><p>Plan, assign and ship a launch — from brief to retro.</p>
+          <div class="tpl-meta"><span><i class="bi bi-check2-square"></i> 12 tasks</span><span><i class="bi bi-people"></i> Marketing</span></div></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="tpl-card">
+        <div class="tpl-top g-teal"><i class="bi bi-map"></i></div>
+        <div class="tpl-body"><h5>Product Roadmap</h5><p>Track features across discovery, build and release.</p>
+          <div class="tpl-meta"><span><i class="bi bi-check2-square"></i> 18 tasks</span><span><i class="bi bi-people"></i> Product</span></div></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="tpl-card">
+        <div class="tpl-top g-amber"><i class="bi bi-lightning-charge"></i></div>
+        <div class="tpl-body"><h5>Sprint Board</h5><p>A two-week agile sprint with to-do, review and done.</p>
+          <div class="tpl-meta"><span><i class="bi bi-check2-square"></i> 15 tasks</span><span><i class="bi bi-people"></i> Engineering</span></div></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="tpl-card">
+        <div class="tpl-top g-rose"><i class="bi bi-bug"></i></div>
+        <div class="tpl-body"><h5>Bug Tracker</h5><p>Triage, prioritise and squash issues with clear owners.</p>
+          <div class="tpl-meta"><span><i class="bi bi-check2-square"></i> 9 tasks</span><span><i class="bi bi-people"></i> QA</span></div></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="tpl-card">
+        <div class="tpl-top g-violet"><i class="bi bi-calendar-week"></i></div>
+        <div class="tpl-body"><h5>Content Calendar</h5><p>Schedule posts and articles from draft to published.</p>
+          <div class="tpl-meta"><span><i class="bi bi-check2-square"></i> 14 tasks</span><span><i class="bi bi-people"></i> Content</span></div></div>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="tpl-card">
+        <div class="tpl-top g-sky"><i class="bi bi-person-badge"></i></div>
+        <div class="tpl-body"><h5>Client Onboarding</h5><p>Give every new client a consistent, on-time start.</p>
+          <div class="tpl-meta"><span><i class="bi bi-check2-square"></i> 11 tasks</span><span><i class="bi bi-people"></i> Success</span></div></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section testi-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Loved by lean teams</span>
+      <h2>Teams get their week back.</h2>
+      <p>What people say after moving their projects into TaskNova.</p>
+    </div>
+    <div class="tslider reveal">
+      <div class="tslider-viewport">
+        <div class="tslider-track" id="tTrack">
+          <div class="tslide"><div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p>"We replaced three tools and a spreadsheet with TaskNova. The live dashboard alone saved our Monday stand-up."</p>
+            <div class="testi-who"><div class="testi-av">AR</div><div><div class="name">Aditi Rao</div><div class="role">Ops Lead, Brightframe</div></div></div>
+          </div></div>
+          <div class="tslide"><div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p>"Set-up took two minutes. The role-based access meant I could invite the whole team without worrying who sees what."</p>
+            <div class="testi-who"><div class="testi-av">MK</div><div><div class="name">Marcus Klein</div><div class="role">Founder, Kettle Studio</div></div></div>
+          </div></div>
+          <div class="tslide"><div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+            <p>"The AJAX search and filters are genuinely instant. Finding an overdue task across projects is one keystroke now."</p>
+            <div class="testi-who"><div class="testi-av">SP</div><div><div class="name">Sofía Peña</div><div class="role">PM, Nordwind</div></div></div>
+          </div></div>
+          <div class="tslide"><div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p>"Onboarding a new hire used to mean a doc and a prayer. Now I clone a template and they're productive on day one."</p>
+            <div class="testi-who"><div class="testi-av">DO</div><div><div class="name">Dara Osei</div><div class="role">Team Lead, Vanta Labs</div></div></div>
+          </div></div>
+          <div class="tslide"><div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <p>"The dark mode is gorgeous and the whole thing is fast. My designers actually enjoy updating their tasks now."</p>
+            <div class="testi-who"><div class="testi-av">LF</div><div><div class="name">Lena Fischer</div><div class="role">Design Manager, Studio Nine</div></div></div>
+          </div></div>
+          <div class="tslide"><div class="testi-card">
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+            <p>"CSV export closed the gap with our finance team. One click and the weekly report basically writes itself."</p>
+            <div class="testi-who"><div class="testi-av">TR</div><div><div class="name">Tomás Rivera</div><div class="role">Operations, Hedgerow</div></div></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="tslider-nav">
+        <button class="tslider-btn" id="tPrev" type="button" aria-label="Previous testimonials"><i class="bi bi-chevron-left"></i></button>
+        <div class="tslider-dots" id="tDots"></div>
+        <button class="tslider-btn" id="tNext" type="button" aria-label="Next testimonials"><i class="bi bi-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Simple pricing</span>
+      <h2>Start free. <span class="grad-text">Upgrade when you grow.</span></h2>
+      <p>No credit card to begin. Cancel anytime. Prices per user, per month, billed annually.</p>
+    </div>
+    <div class="row g-4 justify-content-center align-items-stretch">
+      <div class="col-md-6 col-lg-4 reveal"><div class="price-card">
+        <div class="price-name">Free</div>
+        <p class="price-desc">For individuals and tiny teams getting organised.</p>
+        <div class="d-flex align-items-end gap-1"><span class="price-amt">$0</span><span class="price-per mb-2">/forever</span></div>
+        <ul class="price-list">
+          <li><i class="bi bi-check-circle-fill"></i> Up to 10 members</li>
+          <li><i class="bi bi-check-circle-fill"></i> 3 active projects</li>
+          <li><i class="bi bi-check-circle-fill"></i> Core tasks &amp; dashboard</li>
+          <li><i class="bi bi-check-circle-fill"></i> Email OTP security</li>
+          <li class="off"><i class="bi bi-x-circle"></i> CSV export</li>
+          <li class="off"><i class="bi bi-x-circle"></i> Admin panel</li>
+        </ul>
+        <a href="auth/register.php" class="btn btn-ghost-dark w-100">Get started</a>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="price-card featured">
+        <div class="price-badge">Most popular</div>
+        <div class="price-name">Pro</div>
+        <p class="price-desc">For growing teams that live in their tasks daily.</p>
+        <div class="d-flex align-items-end gap-1"><span class="price-amt grad-text">$8</span><span class="price-per mb-2">/user / mo</span></div>
+        <ul class="price-list">
+          <li><i class="bi bi-check-circle-fill"></i> Everything in Free</li>
+          <li><i class="bi bi-check-circle-fill"></i> Unlimited projects</li>
+          <li><i class="bi bi-check-circle-fill"></i> Advanced search &amp; filters</li>
+          <li><i class="bi bi-check-circle-fill"></i> CSV export</li>
+          <li><i class="bi bi-check-circle-fill"></i> File attachments</li>
+          <li><i class="bi bi-check-circle-fill"></i> Priority email support</li>
+        </ul>
+        <a href="auth/register.php" class="btn btn-brand w-100">Start 14-day trial</a>
+      </div></div>
+      <div class="col-md-6 col-lg-4 reveal"><div class="price-card">
+        <div class="price-name">Business</div>
+        <p class="price-desc">For organisations that need control and oversight.</p>
+        <div class="d-flex align-items-end gap-1"><span class="price-amt">$16</span><span class="price-per mb-2">/user / mo</span></div>
+        <ul class="price-list">
+          <li><i class="bi bi-check-circle-fill"></i> Everything in Pro</li>
+          <li><i class="bi bi-check-circle-fill"></i> Full admin panel</li>
+          <li><i class="bi bi-check-circle-fill"></i> Role-based access control</li>
+          <li><i class="bi bi-check-circle-fill"></i> Activity &amp; audit logs</li>
+          <li><i class="bi bi-check-circle-fill"></i> User management</li>
+          <li><i class="bi bi-check-circle-fill"></i> Dedicated support</li>
+        </ul>
+        <a href="auth/register.php" class="btn btn-ghost-dark w-100">Contact sales</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section faq" id="faq" style="background:linear-gradient(180deg,#FFFFFF,#F7F8FE);border-top:1px solid var(--border);">
+  <div class="container" style="max-width:820px;">
+    <div class="section-head reveal">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently asked</h2>
+    </div>
+    <div class="faq-list reveal" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Is TaskNova really free to start? <i class="bi bi-plus-lg"></i></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. The Free plan supports up to 10 members and 3 active projects forever — no credit card required. You only upgrade when you need unlimited projects, CSV export, or the admin panel.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">How does the email verification work? <i class="bi bi-plus-lg"></i></button>
+        <div class="faq-a"><div class="faq-a-inner">When you register, we send a six-digit one-time code to your email. Enter it to verify your account. Codes expire after 10 minutes, and you can resend once per minute if it doesn't arrive.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Can I control who sees what? <i class="bi bi-plus-lg"></i></button>
+        <div class="faq-a"><div class="faq-a-inner">Absolutely. TaskNova has three roles — Admin, Manager and Member — enforced on the server for every request, not just hidden in the UI. Admins get a dedicated panel to manage users, change roles, and suspend accounts.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Does it work on mobile? <i class="bi bi-plus-lg"></i></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes — the entire app is responsive from 360px phones to 4K displays, built on the Bootstrap 5 grid. Tables scroll cleanly, navigation collapses to a menu, and every action stays reachable by touch.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Is my data secure? <i class="bi bi-plus-lg"></i></button>
+        <div class="faq-a"><div class="faq-a-inner">Security is built in: bcrypt password hashing, prepared statements on every query, CSRF tokens on all state-changing requests, output escaping, and MIME-verified file uploads. Sessions use secure, HttpOnly cookies.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Can I switch themes and languages? <i class="bi bi-plus-lg"></i></button>
+        <div class="faq-a"><div class="faq-a-inner">TaskNova ships three themes — Light, Dark and Bright — and four languages (English, Hindi, Spanish, French). Your choice is saved to your account and follows you across devices.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="newsletter">
+  <div class="container text-center position-relative" style="z-index:2;">
+    <div class="reveal">
+      <h2>Get product updates &amp; team-workflow tips</h2>
+      <p>One thoughtful email a month. No spam, unsubscribe in a click.</p>
+      <form class="news-form" onsubmit="event.preventDefault(); this.reset(); document.getElementById('newsMsg').hidden=false;">
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="you@company.com" required aria-label="Email address">
+          <button class="btn px-4" type="submit">Subscribe</button>
+        </div>
+        <div id="newsMsg" class="news-fine" hidden><i class="bi bi-check-circle-fill"></i> Thanks — you're on the list.</div>
+        <div class="news-fine">Join 2,000+ teams already subscribed.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <div class="footer-brand"><span class="brand-glyph">◆</span> TaskNova</div>
+        <p class="footer-tagline">A lightweight home base for small teams to plan, assign, and ship work — without the overhead of enterprise tools.</p>
+        <div class="footer-social mt-3">
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Product</h6>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="dashboard/index.php">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Company</h6>
+        <ul class="footer-links">
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Resources</h6>
+        <ul class="footer-links">
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6>Legal</h6>
+        <ul class="footer-links">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr"></span> TaskNova. All rights reserved.</span>
+      <span>Built as a full-stack capstone project.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="toTop" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Bootstrap JS (used for the mobile navbar collapse) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- TaskNova landing scripts -->
+<script src="assets/js/script.js"></script>
+</body>
+</html>

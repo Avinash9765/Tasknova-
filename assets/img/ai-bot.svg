@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 22 98 76" fill="none" role="img" aria-label="TaskNova AI">
+  <defs>
+    <linearGradient id="tnbotRim" x1="18" y1="24" x2="104" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B3A4FF"/>
+      <stop offset=".34" stop-color="#DCE6FF"/>
+      <stop offset=".68" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFD59E"/>
+    </linearGradient>
+    <linearGradient id="tnbotFace" x1="30" y1="36" x2="92" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#12433A"/>
+      <stop offset="1" stop-color="#09241E"/>
+    </linearGradient>
+    <radialGradient id="tnbotGloss" cx="42" cy="40" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- glossy head -->
+  <rect x="14" y="26" width="92" height="68" rx="30" fill="url(#tnbotRim)"/>
+  <rect x="14" y="26" width="92" height="68" rx="30" fill="url(#tnbotGloss)"/>
+  <!-- inner face/screen -->
+  <rect x="28" y="38" width="64" height="44" rx="20" fill="url(#tnbotFace)"/>
+  <!-- soundwave eyes -->
+  <g fill="#EAFBF5">
+    <rect x="39" y="53" width="3" height="14" rx="1.5"/>
+    <rect x="44" y="49" width="3" height="22" rx="1.5"/>
+    <rect x="49" y="55" width="3" height="10" rx="1.5"/>
+    <rect x="54" y="51" width="3" height="18" rx="1.5"/>
+    <rect x="64" y="51" width="3" height="18" rx="1.5"/>
+    <rect x="69" y="55" width="3" height="10" rx="1.5"/>
+    <rect x="74" y="49" width="3" height="22" rx="1.5"/>
+    <rect x="79" y="53" width="3" height="14" rx="1.5"/>
+  </g>
+</svg>

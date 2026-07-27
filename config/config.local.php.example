@@ -1,0 +1,32 @@
+<?php
+/**
+ * TaskNova — host-specific config.
+ *
+ * HOW TO USE (on InfinityFree / any shared host):
+ *   1. Copy this file to  config/config.local.php
+ *   2. Fill in the 4 database values from your host's control panel
+ *      (MySQL Databases section) and your site's public URL.
+ *
+ * This file is git-ignored, so your real password is never pushed to GitHub.
+ * It uses putenv(), which config/db.php and config/constants.php read via getenv().
+ */
+
+// ---- Database (from your host: cPanel / InfinityFree "MySQL Databases") ----
+putenv('DB_HOST=sqlXXX.infinityfree.com');      // e.g. sql203.infinityfree.com
+putenv('DB_NAME=epiz_XXXXXXX_tasknova');        // the database name they generated
+putenv('DB_USER=epiz_XXXXXXX');                 // the database username
+putenv('DB_PASS=your-database-password');       // the database password
+
+// ---- Public site URL (no trailing slash). Must match how you open the site. ----
+// If you upload the app to the root (htdocs/), use just the domain:
+putenv('APP_URL=https://yoursubdomain.infinityfreeapp.com');
+// If you uploaded it into a subfolder (htdocs/tasknova/), include it:
+// putenv('APP_URL=https://yoursubdomain.infinityfreeapp.com/tasknova');
+
+putenv('APP_ENV=production');
+
+// ---- (Optional) Email/OTP via SMTP. Many free hosts BLOCK outbound SMTP,
+// so registration OTP emails may not send there. Leave blank to skip email;
+// sign in with the seeded admin account instead. ----
+// putenv('SMTP_USER=you@gmail.com');
+// putenv('SMTP_PASS=your-gmail-app-password');

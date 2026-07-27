@@ -1,0 +1,33 @@
+# ---- Uploaded user content (keep folder structure, not files) ----
+uploads/avatars/*
+uploads/attachments/*
+!uploads/avatars/.gitkeep
+!uploads/attachments/.gitkeep
+
+# ---- Dependencies ----
+/vendor/
+/node_modules/
+composer.phar
+
+# ---- Local env / secrets / IDE ----
+.env
+.env.*
+*.local
+config/*.local.php
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- Logs / temp / local data ----
+*.log
+/logs/
+*.cache
+*.tmp
+mysql-data/
+*.sqlite
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+Desktop.ini
